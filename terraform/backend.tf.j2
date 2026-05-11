@@ -1,0 +1,10 @@
+terraform {
+  backend "s3" {
+    bucket       = "{{ bucket }}"
+    key          = "{{ key }}"
+    region       = "{{ region }}"
+    encrypt      = {{ encrypt }}
+    {% if profile is defined and profile %}profile = "{{ profile }}"
+    {% endif %}use_lockfile = true
+  }
+}
